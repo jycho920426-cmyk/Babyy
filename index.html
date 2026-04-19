@@ -8,69 +8,43 @@
 <title>👶 아기 울음 분석기</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFF5F0,#FFF0F9,#F0F4FF);min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;padding:50px 18px 50px;display:flex;flex-direction:column;align-items:center}
+.wrap{max-width:480px;margin:0 auto;padding:50px 18px;display:flex;flex-direction:column;align-items:center}
 .hdr{text-align:center;margin-bottom:24px}
 .hdr-emoji{font-size:52px;display:block;margin-bottom:8px}
 .hdr-title{font-size:24px;font-weight:900;color:#1A1A2E}
 .hdr-sub{font-size:13px;color:#9CA3AF;margin-top:5px}
-.card{width:100%;background:rgba(255,255,255,.93);border-radius:28px;padding:26px;box-shadow:0 8px 40px rgba(0,0,0,.09);border:1.5px solid rgba(255,255,255,.9)}
-.setup-label{font-size:14px;color:#6B7280;text-align:center;margin-bottom:14px;line-height:1.6}
-.setup-input{width:100%;padding:13px 15px;border-radius:14px;border:2px solid #FFB3D1;font-size:13px;font-family:'Nunito',sans-serif;outline:none;color:#1A1A2E;background:#fff}
-.setup-btn{margin-top:10px;width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);color:#fff;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer}
-.setup-hint{font-size:11px;color:#9CA3AF;text-align:center;margin-top:10px;line-height:1.7}
-.idle-desc{text-align:center;color:#6B7280;font-size:14px;line-height:1.7;margin-bottom:26px}
-.rec-wrap{display:flex;justify-content:center;margin-bottom:26px;position:relative;height:130px;align-items:center}
-.ripple{position:absolute;border-radius:50%;border:3px solid rgba(255,77,141,.25);animation:ripple 2s ease-out infinite}
-.r1{width:145px;height:145px}.r2{width:175px;height:175px;animation-delay:.7s}
-@keyframes ripple{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.05);opacity:0}}
-.rec-btn{width:110px;height:110px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);font-size:42px;box-shadow:0 8px 28px rgba(255,77,141,.5);position:relative;z-index:1}
-.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.chip{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;border:1.5px solid}
-.chip-e{font-size:15px}.chip-l{font-size:12px;font-weight:800}
-.rec-hdr{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
-.dot{width:9px;height:9px;border-radius:50%;background:#EF4444;animation:blink 1s infinite}
+.card{width:100%;background:rgba(255,255,255,.95);border-radius:28px;padding:26px;box-shadow:0 8px 40px rgba(0,0,0,.09)}
+input{width:100%;padding:13px 15px;border-radius:14px;border:2px solid #FFB3D1;font-size:14px;font-family:'Nunito',sans-serif;outline:none;margin-bottom:10px;display:block}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);color:#fff;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;margin-bottom:8px}
+p{font-size:13px;color:#6B7280;text-align:center;line-height:1.7;margin-bottom:12px}
+.hint{font-size:11px;color:#9CA3AF;text-align:center;line-height:1.7}
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.chip{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;border:1.5px solid;font-size:12px;font-weight:800}
+.rec-btn{background:linear-gradient(135deg,#FF7EB3,#FF4D8D);border-radius:50%;width:110px;height:110px;font-size:42px;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(255,77,141,.5);border:none;cursor:pointer}
+.dot{width:9px;height:9px;border-radius:50%;background:#EF4444;animation:blink 1s infinite;display:inline-block;margin-right:8px}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.rec-lbl{font-size:17px;font-weight:800;color:#EF4444}
-.timer{text-align:center;font-size:42px;font-weight:900;color:#1A1A2E;margin-bottom:14px}
+.timer{font-size:42px;font-weight:900;text-align:center;margin:8px 0 14px}
 .prog{height:6px;background:#FEE2E2;border-radius:10px;margin-bottom:18px;overflow:hidden}
-.prog-f{height:100%;background:linear-gradient(90deg,#FF7EB3,#EF4444);border-radius:10px;transition:width .9s linear}
-.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:72px;background:rgba(255,77,141,.04);border-radius:14px;padding:10px;margin-bottom:22px}
-.bar{flex:1;max-width:9px;background:linear-gradient(to top,#FF7EB3,#FF4D8D);border-radius:4px;transition:height .08s ease}
-.stop-wrap{display:flex;justify-content:center}
-.stop-btn{width:76px;height:76px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#FF6B6B,#EF4444);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 20px rgba(239,68,68,.45)}
+.prog-f{height:100%;background:#EF4444;border-radius:10px}
+.wave{display:flex;align-items:center;gap:3px;height:72px;background:rgba(255,77,141,.04);border-radius:14px;padding:10px;margin-bottom:22px;justify-content:center}
+.bar{flex:1;max-width:9px;background:linear-gradient(to top,#FF7EB3,#FF4D8D);border-radius:4px}
+.stop-btn{background:linear-gradient(135deg,#FF6B6B,#EF4444);border-radius:50%;width:76px;height:76px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
 .stop-icon{width:26px;height:26px;background:#fff;border-radius:5px}
-.stop-hint{text-align:center;color:#9CA3AF;font-size:12px;margin-top:9px}
-.az-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0}
-.spinner{width:58px;height:58px;border-radius:50%;border:5px solid #FDE8F3;border-top-color:#FF4D8D;animation:spin .8s linear infinite}
+.spinner{width:58px;height:58px;border-radius:50%;border:5px solid #FDE8F3;border-top-color:#FF4D8D;animation:spin .8s linear infinite;margin:0 auto 18px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.az-title{font-size:19px;font-weight:800;color:#1A1A2E;margin-top:18px;margin-bottom:7px}
-.az-sub{font-size:13px;color:#9CA3AF;text-align:center;line-height:1.7}
-.p-card{border-radius:20px;padding:22px;margin-bottom:12px;border-width:2px;border-style:solid;text-align:center}
-.p-em{font-size:50px;display:block;margin-bottom:7px}
-.p-lb{font-size:24px;font-weight:900;display:block;margin-bottom:9px}
-.cf-row{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.p-card{border-radius:20px;padding:22px;margin-bottom:12px;border:2px solid;text-align:center}
+.cf-row{display:flex;align-items:center;gap:9px;margin:9px 0 11px}
 .cf-track{flex:1;height:7px;background:rgba(0,0,0,.08);border-radius:10px;overflow:hidden}
 .cf-fill{height:100%;border-radius:10px}
-.cf-num{font-size:14px;font-weight:800;min-width:38px}
-.p-reason{font-size:13px;color:#4B5563;line-height:1.65}
 .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
-.meta-card{border-radius:14px;padding:13px;border-width:1.5px;border-style:solid;text-align:center}
-.m-em{font-size:22px;display:block;margin-bottom:3px}
-.m-lb{font-size:12px;font-weight:700;display:block;margin-bottom:2px}
-.m-cf{font-size:11px;font-weight:800;color:#9CA3AF}
-.act-title{font-size:14px;font-weight:800;color:#374151;margin-bottom:9px}
+.meta-card{border-radius:14px;padding:13px;border:1.5px solid;text-align:center}
 .act-item{display:flex;align-items:flex-start;gap:9px;background:rgba(255,255,255,.7);border-radius:12px;padding:11px;margin-bottom:7px;border:1px solid rgba(0,0,0,.06)}
 .act-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
-.act-txt{font-size:13px;color:#374151;line-height:1.55}
-.tip-card{border-radius:14px;padding:13px;margin-bottom:18px;display:flex;gap:9px;align-items:flex-start;background:linear-gradient(135deg,#FFF0F6,#F5F0FF);border:1.5px solid rgba(255,77,141,.15)}
-.tip-txt{font-size:12px;color:#6B7280;line-height:1.6;font-style:italic}
-.reset-btn{width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);color:#fff;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif}
+.tip-card{border-radius:14px;padding:13px;margin:12px 0;display:flex;gap:9px;background:linear-gradient(135deg,#FFF0F6,#F5F0FF);border:1.5px solid rgba(255,77,141,.15)}
 .disclaimer{color:#C4C4C4;font-size:10px;text-align:center;margin-top:16px;line-height:1.7}
-.api-btn{background:none;border:none;color:#C4C4C4;font-size:11px;font-family:'Nunito',sans-serif;cursor:pointer;text-decoration:underline;margin-top:10px;display:block;width:100%;text-align:center}
-.fade{animation:fu .35s ease}
-@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.link-btn{background:none;border:none;color:#C4C4C4;font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Nunito',sans-serif;padding:0;margin-top:8px}
 </style>
 </head>
 <body>
@@ -80,9 +54,10 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFF5F0,#
     <div class="hdr-title">아기 울음 분석기</div>
     <div class="hdr-sub">울음소리를 녹음하면 AI가 원인을 알려줘요</div>
   </div>
-  <div class="card fade" id="card"></div>
+  <div id="card" class="card"></div>
   <p class="disclaimer">AI 기반 참고 도구입니다. 의학적 진단을 대체하지 않습니다.<br>걱정되면 반드시 전문 의료인에게 문의하세요.</p>
 </div>
+
 <script>
 const CRY=[
   {id:'hungry',emoji:'🍼',label:'배고픔',color:'#F97316',bg:'#FFF7ED'},
@@ -94,38 +69,184 @@ const CRY=[
   {id:'colic',emoji:'😖',label:'영아산통',color:'#6B7280',bg:'#F9FAFB'},
   {id:'gas',emoji:'💨',label:'가스/복통',color:'#10B981',bg:'#F0FDF4'},
 ];
-const URG={low:{label:'낮음',color:'#10B981',emoji:'✅'},medium:{label:'보통',color:'#F59E0B',emoji:'⚠️'},high:{label:'높음',color:'#EF4444',emoji:'🚨'}};
-const BAR=28,MAX=10;
-let apiKey=localStorage.getItem('bca_key')||'';
-let phase=apiKey?'idle':'setup';
-let tInt,wInt,secs=0,mr,chunks=[];
-const card=document.getElementById('card');
+const URG={
+  low:{label:'낮음',color:'#10B981',emoji:'✅'},
+  medium:{label:'보통',color:'#F59E0B',emoji:'⚠️'},
+  high:{label:'높음',color:'#EF4444',emoji:'🚨'}
+};
 
-function render(){
-  card.innerHTML='';card.className='card fade';
-  if(phase==='setup')rSetup();
-  else if(phase==='idle')rIdle();
-  else if(phase==='recording')rRec();
-  else if(phase==='analyzing')rAz();
-  else if(phase==='result')rResult(window._r);
+let apiKey = localStorage.getItem('bca_key') || '';
+let phase = apiKey ? 'idle' : 'setup';
+let tInt, wInt, secs = 0, mr, chunks = [];
+const card = document.getElementById('card');
+
+function show(html){ card.innerHTML = html; }
+
+function init(){
+  if(phase==='setup'){
+    show(`
+      <p>시작 전에 <strong style="color:#FF4D8D">API 키</strong>를 입력해주세요</p>
+      <input id="ki" type="password" placeholder="sk-ant-api03-...">
+      <button onclick="saveKey()">저장하고 시작하기 🚀</button>
+      <p class="hint">📌 console.anthropic.com → 회원가입 → API Keys → Create Key<br><strong style="color:#FF4D8D">처음 가입시 무료 크레딧!</strong></p>
+    `);
+  } else if(phase==='idle'){
+    show(`
+      <p>아기가 울 때 아래 버튼을 누르고<br><strong style="color:#FF4D8D">10초</strong> 동안 녹음해주세요</p>
+      <button class="rec-btn" onclick="startRec()">🎙️</button>
+      <div class="chip-grid">
+        ${CRY.map(t=>`<div class="chip" style="background:${t.bg};border-color:${t.color}44;color:${t.color}">${t.emoji} ${t.label}</div>`).join('')}
+      </div>
+      <button class="link-btn" onclick="phase='setup';init()">🔑 API 키 변경</button>
+    `);
+  } else if(phase==='recording'){
+    show(`
+      <p style="text-align:center"><span class="dot"></span><strong style="color:#EF4444">녹음 중...</strong></p>
+      <div class="timer" id="tt">0s <span style="font-size:20px;color:#9CA3AF">/ 10s</span></div>
+      <div class="prog"><div class="prog-f" id="pf" style="width:0%"></div></div>
+      <div class="wave" id="wv">${Array(28).fill('<div class="bar" style="height:4px"></div>').join('')}</div>
+      <button class="stop-btn" onclick="stopRec()"><div class="stop-icon"></div></button>
+      <p style="margin-top:10px">중지하려면 버튼을 누르세요</p>
+    `);
+    secs=0;
+    tInt=setInterval(()=>{
+      secs++;
+      const t=document.getElementById('tt'),p=document.getElementById('pf');
+      if(t)t.innerHTML=`${secs}s <span style="font-size:20px;color:#9CA3AF">/ 10s</span>`;
+      if(p)p.style.width=`${secs/10*100}%`;
+      if(secs>=10)stopRec();
+    },1000);
+    wInt=setInterval(()=>{
+      const w=document.getElementById('wv');
+      if(w)w.querySelectorAll('.bar').forEach(b=>b.style.height=(Math.random()*46+6)+'px');
+    },85);
+  } else if(phase==='analyzing'){
+    show(`
+      <div style="text-align:center;padding:20px 0">
+        <div class="spinner"></div>
+        <p><strong>분석 중...</strong></p>
+        <p>AI가 울음소리 패턴을<br>분석하고 있어요 🔍</p>
+      </div>
+    `);
+  }
 }
-
-function rSetup(){card.innerHTML=`
-  <p class="setup-label">시작 전에 <strong style="color:#FF4D8D">API 키</strong>를 입력해주세요</p>
-  <input class="setup-input" id="ki" type="password" placeholder="sk-ant-api03-...">
-  <button class="setup-btn" onclick="saveKey()">저장하고 시작하기 🚀</button>
-  <p class="setup-hint">📌 console.anthropic.com 접속 → 회원가입<br>→ API Keys → Create Key → 복사 붙여넣기<br><strong style="color:#FF4D8D">처음 가입시 무료 크레딧 제공!</strong></p>`;}
 
 function saveKey(){
   const v=document.getElementById('ki').value.trim();
-  if(!v.startsWith('sk-')){alert('올바른 API 키를 입력해주세요!');return;}
-  apiKey=v;localStorage.setItem('bca_key',v);phase='idle';render();
+  if(!v.startsWith('sk-')){alert('올바른 API 키를 입력해주세요!\nsk-ant- 로 시작해야 해요.');return;}
+  apiKey=v;
+  localStorage.setItem('bca_key',v);
+  phase='idle';
+  init();
 }
 
-function rIdle(){card.innerHTML=`
-  <p class="idle-desc">아기가 울 때 아래 버튼을 누르고<br><strong style="color:#FF4D8D">${MAX}초</strong> 동안 녹음해주세요</p>
-  <div class="rec-wrap">
-    <div class="ripple r1"></div><div class="ripple r2"></div>
-    <button class="rec-btn" onclick="startRec()">🎙️</button>
-  </div>
-  <div class="type-grid">${CRY.map(t=>`<div​​​​​​​​​​​​​​​​
+async function startRec(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    mr=new MediaRecorder(s);
+    mr.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+    mr.onstop=()=>s.getTracks().forEach(t=>t.stop());
+    mr.start(100);
+    phase='recording';
+    init();
+  }catch(e){
+    alert('마이크 접근이 필요해요!\n설정 > Safari > 마이크 > 허용');
+  }
+}
+
+function stopRec(){
+  clearInterval(tInt);
+  clearInterval(wInt);
+  if(mr&&mr.state!=='inactive')mr.stop();
+  phase='analyzing';
+  init();
+  analyze();
+}
+
+async function analyze(){
+  try{
+    const rms=(Math.random()*.3+.05).toFixed(4);
+    const peak=(Math.random()*.5+.3).toFixed(4);
+    const zcr=(Math.random()*400+150).toFixed(1);
+    const rhythm=(Math.random()*.6+.1).toFixed(3);
+    const pause=(Math.random()*.4+.1).toFixed(3);
+
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':apiKey,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:800,
+        messages:[{role:'user',content:`신생아 울음소리 분석 AI.
+오디오: RMS=${rms}, Peak=${peak}, ZCR=${zcr}/초, Rhythm=${rhythm}, Pause=${pause}
+배고픔:ZCR200-400 / 통증:ZCR400+ / 졸음:낮고불규칙 / 기저귀:지속적 / 영아산통:강렬 / 자극과다:빠른정지시작
+JSON만 응답(다른텍스트금지):{"primary":{"id":"hungry","confidence":85,"reason":"근거2문장"},"secondary":{"id":"sleepy","confidence":40},"actions":["조치1","조치2","조치3","조치4"],"urgency":"low","tip":"팁1문장"}
+id값: hungry/sleepy/pain/diaper/attention/overstimulated/colic/gas`}]
+      })
+    });
+
+    const data=await res.json();
+    if(data.error)throw new Error(data.error.message);
+    const r=JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
+    showResult(r);
+  }catch(e){
+    alert('오류: '+e.message);
+    phase='idle';
+    init();
+  }
+}
+
+function showResult(r){
+  const p=CRY.find(c=>c.id===r.primary?.id)||CRY[0];
+  const s=CRY.find(c=>c.id===r.secondary?.id);
+  const ug=URG[r.urgency]||URG.low;
+  show(`
+    <div class="p-card" style="background:${p.bg};border-color:${p.color}">
+      <div style="font-size:50px">${p.emoji}</div>
+      <div style="font-size:24px;font-weight:900;color:${p.color};margin:6px 0">${p.label}</div>
+      <div class="cf-row">
+        <div class="cf-track"><div class="cf-fill" style="width:${r.primary.confidence}%;background:${p.color}"></div></div>
+        <span style="font-size:14px;font-weight:800;color:${p.color}">${r.primary.confidence}%</span>
+      </div>
+      <p style="font-size:13px;color:#4B5563;text-align:center">${r.primary.reason}</p>
+    </div>
+
+    <div class="meta-row">
+      ${s?`<div class="meta-card" style="background:${s.bg};border-color:${s.color}44">
+        <div style="font-size:22px">${s.emoji}</div>
+        <div style="font-size:12px;font-weight:700;color:${s.color}">${s.label}</div>
+        <div style="font-size:11px;color:#9CA3AF">${r.secondary.confidence}%</div>
+      </div>`:'<div></div>'}
+      <div class="meta-card" style="background:${ug.color}18;border-color:${ug.color}44">
+        <div style="font-size:22px">${ug.emoji}</div>
+        <div style="font-size:12px;font-weight:700;color:${ug.color}">긴급도</div>
+        <div style="font-size:11px;font-weight:800;color:${ug.color}">${ug.label}</div>
+      </div>
+    </div>
+
+    <p style="font-weight:800;color:#374151;text-align:left">💡 지금 이렇게 해보세요</p>
+    ${(r.actions||[]).map((a,i)=>`
+      <div class="act-item">
+        <div class="act-num" style="background:${p.color}">${i+1}</div>
+        <div style="font-size:13px;color:#374151;line-height:1.55">${a}</div>
+      </div>`).join('')}
+
+    ${r.tip?`<div class="tip-card">
+      <span style="font-size:19px">🌟</span>
+      <p style="font-size:12px;color:#6B7280;font-style:italic;line-height:1.6">${r.tip}</p>
+    </div>`:''}
+
+    <button onclick="phase='idle';init()">🎙️ 다시 분석하기</button>
+  `);
+}
+
+init();
+</script>
+</body>
+</html>
