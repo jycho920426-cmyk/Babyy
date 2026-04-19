@@ -77,7 +77,6 @@ let apiKey=localStorage.getItem('gemini_key')||'';
 let phase=apiKey?'idle':'setup';
 let tInt,wInt,secs=0,mr,chunks=[];
 const card=document.getElementById('card');
-
 function show(html){card.innerHTML=html;}
 
 function init(){
@@ -86,12 +85,7 @@ function init(){
       <p>시작 전에 <strong style="color:#FF4D8D">Gemini API 키</strong>를 입력해주세요<br><span style="font-size:11px;color:#10B981">✅ 완전 무료!</span></p>
       <input id="ki" type="password" placeholder="AIza...">
       <button class="btn" onclick="saveKey()">저장하고 시작하기 🚀</button>
-      <p class="hint">
-        📌 <strong>aistudio.google.com</strong> 접속<br>
-        → 구글 로그인 → "Get API Key"<br>
-        → "Create API key" → 복사 붙여넣기<br>
-        <strong style="color:#10B981">완전 무료로 사용 가능!</strong>
-      </p>
+      <p class="hint">📌 <strong>aistudio.google.com</strong> 접속<br>→ 구글 로그인 → "Get API Key"<br>→ "Create API key" → 복사 붙여넣기<br><strong style="color:#10B981">완전 무료!</strong></p>
     `);
   } else if(phase==='idle'){
     show(`
@@ -183,7 +177,7 @@ async function analyze(){
 id값은 반드시: hungry/sleepy/pain/diaper/attention/overstimulated/colic/gas 중 하나`;
 
     const res=await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
       {
         method:'POST',
         headers:{'Content-Type':'application/json'},
@@ -193,15 +187,13 @@ id값은 반드시: hungry/sleepy/pain/diaper/attention/overstimulated/colic/gas
         })
       }
     );
-
     const data=await res.json();
     if(data.error)throw new Error(data.error.message);
     const text=data.candidates[0].content.parts[0].text;
-    const clean=text.replace(/```json|```/g,'').trim();
-    const r=JSON.parse(clean);
+    const r=JSON.parse(text.replace(/```json|```/g,'').trim());
     showResult(r);
   }catch(e){
-    alert('오류: '+e.message+'\nAPI 키를 확인해주세요.');
+    alert('오류: '+e.message);
     phase='idle';
     init();
   }
