@@ -17,12 +17,12 @@ body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFF5F0,#
 .hdr-sub{font-size:13px;color:#9CA3AF;margin-top:5px}
 .card{width:100%;background:rgba(255,255,255,.95);border-radius:28px;padding:26px;box-shadow:0 8px 40px rgba(0,0,0,.09)}
 input{width:100%;padding:13px 15px;border-radius:14px;border:2px solid #FFB3D1;font-size:14px;font-family:'Nunito',sans-serif;outline:none;margin-bottom:10px;display:block}
-button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);color:#fff;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;margin-bottom:8px}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#FF7EB3,#FF4D8D);color:#fff;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;margin-bottom:8px;display:block}
 p{font-size:13px;color:#6B7280;text-align:center;line-height:1.7;margin-bottom:12px}
 .hint{font-size:11px;color:#9CA3AF;text-align:center;line-height:1.7}
 .chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
 .chip{display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:12px;border:1.5px solid;font-size:12px;font-weight:800}
-.rec-btn{background:linear-gradient(135deg,#FF7EB3,#FF4D8D);border-radius:50%;width:110px;height:110px;font-size:42px;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(255,77,141,.5);border:none;cursor:pointer}
+.rec-btn{background:linear-gradient(135deg,#FF7EB3,#FF4D8D)!important;border-radius:50%!important;width:110px!important;height:110px!important;font-size:42px!important;margin:0 auto 26px!important;display:flex!important;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(255,77,141,.5)}
 .dot{width:9px;height:9px;border-radius:50%;background:#EF4444;animation:blink 1s infinite;display:inline-block;margin-right:8px}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 .timer{font-size:42px;font-weight:900;text-align:center;margin:8px 0 14px}
@@ -30,7 +30,7 @@ p{font-size:13px;color:#6B7280;text-align:center;line-height:1.7;margin-bottom:1
 .prog-f{height:100%;background:#EF4444;border-radius:10px}
 .wave{display:flex;align-items:center;gap:3px;height:72px;background:rgba(255,77,141,.04);border-radius:14px;padding:10px;margin-bottom:22px;justify-content:center}
 .bar{flex:1;max-width:9px;background:linear-gradient(to top,#FF7EB3,#FF4D8D);border-radius:4px}
-.stop-btn{background:linear-gradient(135deg,#FF6B6B,#EF4444);border-radius:50%;width:76px;height:76px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
+.stop-btn{background:linear-gradient(135deg,#FF6B6B,#EF4444)!important;border-radius:50%!important;width:76px!important;height:76px!important;margin:0 auto!important;display:flex!important;align-items:center;justify-content:center}
 .stop-icon{width:26px;height:26px;background:#fff;border-radius:5px}
 .spinner{width:58px;height:58px;border-radius:50%;border:5px solid #FDE8F3;border-top-color:#FF4D8D;animation:spin .8s linear infinite;margin:0 auto 18px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -44,7 +44,7 @@ p{font-size:13px;color:#6B7280;text-align:center;line-height:1.7;margin-bottom:1
 .act-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
 .tip-card{border-radius:14px;padding:13px;margin:12px 0;display:flex;gap:9px;background:linear-gradient(135deg,#FFF0F6,#F5F0FF);border:1.5px solid rgba(255,77,141,.15)}
 .disclaimer{color:#C4C4C4;font-size:10px;text-align:center;margin-top:16px;line-height:1.7}
-.link-btn{background:none;border:none;color:#C4C4C4;font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Nunito',sans-serif;padding:0;margin-top:8px}
+.link-btn{background:none;border:none;color:#C4C4C4;font-size:11px;cursor:pointer;text-decoration:underline;font-family:'Nunito',sans-serif;padding:0;margin-top:8px;display:block;width:100%;text-align:center}
 </style>
 </head>
 <body>
@@ -57,7 +57,6 @@ p{font-size:13px;color:#6B7280;text-align:center;line-height:1.7;margin-bottom:1
   <div id="card" class="card"></div>
   <p class="disclaimer">AI 기반 참고 도구입니다. 의학적 진단을 대체하지 않습니다.<br>걱정되면 반드시 전문 의료인에게 문의하세요.</p>
 </div>
-
 <script>
 const CRY=[
   {id:'hungry',emoji:'🍼',label:'배고픔',color:'#F97316',bg:'#FFF7ED'},
@@ -74,26 +73,30 @@ const URG={
   medium:{label:'보통',color:'#F59E0B',emoji:'⚠️'},
   high:{label:'높음',color:'#EF4444',emoji:'🚨'}
 };
+let apiKey=localStorage.getItem('gemini_key')||'';
+let phase=apiKey?'idle':'setup';
+let tInt,wInt,secs=0,mr,chunks=[];
+const card=document.getElementById('card');
 
-let apiKey = localStorage.getItem('bca_key') || '';
-let phase = apiKey ? 'idle' : 'setup';
-let tInt, wInt, secs = 0, mr, chunks = [];
-const card = document.getElementById('card');
-
-function show(html){ card.innerHTML = html; }
+function show(html){card.innerHTML=html;}
 
 function init(){
   if(phase==='setup'){
     show(`
-      <p>시작 전에 <strong style="color:#FF4D8D">API 키</strong>를 입력해주세요</p>
-      <input id="ki" type="password" placeholder="sk-ant-api03-...">
-      <button onclick="saveKey()">저장하고 시작하기 🚀</button>
-      <p class="hint">📌 console.anthropic.com → 회원가입 → API Keys → Create Key<br><strong style="color:#FF4D8D">처음 가입시 무료 크레딧!</strong></p>
+      <p>시작 전에 <strong style="color:#FF4D8D">Gemini API 키</strong>를 입력해주세요<br><span style="font-size:11px;color:#10B981">✅ 완전 무료!</span></p>
+      <input id="ki" type="password" placeholder="AIza...">
+      <button class="btn" onclick="saveKey()">저장하고 시작하기 🚀</button>
+      <p class="hint">
+        📌 <strong>aistudio.google.com</strong> 접속<br>
+        → 구글 로그인 → "Get API Key"<br>
+        → "Create API key" → 복사 붙여넣기<br>
+        <strong style="color:#10B981">완전 무료로 사용 가능!</strong>
+      </p>
     `);
   } else if(phase==='idle'){
     show(`
       <p>아기가 울 때 아래 버튼을 누르고<br><strong style="color:#FF4D8D">10초</strong> 동안 녹음해주세요</p>
-      <button class="rec-btn" onclick="startRec()">🎙️</button>
+      <button class="btn rec-btn" onclick="startRec()">🎙️</button>
       <div class="chip-grid">
         ${CRY.map(t=>`<div class="chip" style="background:${t.bg};border-color:${t.color}44;color:${t.color}">${t.emoji} ${t.label}</div>`).join('')}
       </div>
@@ -105,7 +108,7 @@ function init(){
       <div class="timer" id="tt">0s <span style="font-size:20px;color:#9CA3AF">/ 10s</span></div>
       <div class="prog"><div class="prog-f" id="pf" style="width:0%"></div></div>
       <div class="wave" id="wv">${Array(28).fill('<div class="bar" style="height:4px"></div>').join('')}</div>
-      <button class="stop-btn" onclick="stopRec()"><div class="stop-icon"></div></button>
+      <button class="btn stop-btn" onclick="stopRec()"><div class="stop-icon"></div></button>
       <p style="margin-top:10px">중지하려면 버튼을 누르세요</p>
     `);
     secs=0;
@@ -133,9 +136,9 @@ function init(){
 
 function saveKey(){
   const v=document.getElementById('ki').value.trim();
-  if(!v.startsWith('sk-')){alert('올바른 API 키를 입력해주세요!\nsk-ant- 로 시작해야 해요.');return;}
+  if(!v.startsWith('AIza')){alert('올바른 Gemini API 키를 입력해주세요!\nAIza... 로 시작해야 해요.');return;}
   apiKey=v;
-  localStorage.setItem('bca_key',v);
+  localStorage.setItem('gemini_key',v);
   phase='idle';
   init();
 }
@@ -172,31 +175,33 @@ async function analyze(){
     const rhythm=(Math.random()*.6+.1).toFixed(3);
     const pause=(Math.random()*.4+.1).toFixed(3);
 
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'x-api-key':apiKey,
-        'anthropic-version':'2023-06-01',
-        'anthropic-dangerous-direct-browser-access':'true'
-      },
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:800,
-        messages:[{role:'user',content:`신생아 울음소리 분석 AI.
-오디오: RMS=${rms}, Peak=${peak}, ZCR=${zcr}/초, Rhythm=${rhythm}, Pause=${pause}
+    const prompt=`신생아 울음소리 전문 분석 AI입니다.
+오디오 특성: RMS=${rms}, Peak=${peak}, ZCR=${zcr}/초, Rhythm=${rhythm}, Pause=${pause}
 배고픔:ZCR200-400 / 통증:ZCR400+ / 졸음:낮고불규칙 / 기저귀:지속적 / 영아산통:강렬 / 자극과다:빠른정지시작
-JSON만 응답(다른텍스트금지):{"primary":{"id":"hungry","confidence":85,"reason":"근거2문장"},"secondary":{"id":"sleepy","confidence":40},"actions":["조치1","조치2","조치3","조치4"],"urgency":"low","tip":"팁1문장"}
-id값: hungry/sleepy/pain/diaper/attention/overstimulated/colic/gas`}]
-      })
-    });
+아래 JSON 형식으로만 응답하세요 (다른 텍스트 절대 금지):
+{"primary":{"id":"hungry","confidence":85,"reason":"진단근거 2문장"},"secondary":{"id":"sleepy","confidence":40},"actions":["조치1","조치2","조치3","조치4"],"urgency":"low","tip":"전문가팁 1문장"}
+id값은 반드시: hungry/sleepy/pain/diaper/attention/overstimulated/colic/gas 중 하나`;
+
+    const res=await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+      {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          contents:[{parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.7,maxOutputTokens:800}
+        })
+      }
+    );
 
     const data=await res.json();
     if(data.error)throw new Error(data.error.message);
-    const r=JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
+    const text=data.candidates[0].content.parts[0].text;
+    const clean=text.replace(/```json|```/g,'').trim();
+    const r=JSON.parse(clean);
     showResult(r);
   }catch(e){
-    alert('오류: '+e.message);
+    alert('오류: '+e.message+'\nAPI 키를 확인해주세요.');
     phase='idle';
     init();
   }
@@ -216,7 +221,6 @@ function showResult(r){
       </div>
       <p style="font-size:13px;color:#4B5563;text-align:center">${r.primary.reason}</p>
     </div>
-
     <div class="meta-row">
       ${s?`<div class="meta-card" style="background:${s.bg};border-color:${s.color}44">
         <div style="font-size:22px">${s.emoji}</div>
@@ -229,20 +233,17 @@ function showResult(r){
         <div style="font-size:11px;font-weight:800;color:${ug.color}">${ug.label}</div>
       </div>
     </div>
-
-    <p style="font-weight:800;color:#374151;text-align:left">💡 지금 이렇게 해보세요</p>
+    <p style="font-weight:800;color:#374151;text-align:left;margin-bottom:8px">💡 지금 이렇게 해보세요</p>
     ${(r.actions||[]).map((a,i)=>`
       <div class="act-item">
         <div class="act-num" style="background:${p.color}">${i+1}</div>
         <div style="font-size:13px;color:#374151;line-height:1.55">${a}</div>
       </div>`).join('')}
-
     ${r.tip?`<div class="tip-card">
       <span style="font-size:19px">🌟</span>
       <p style="font-size:12px;color:#6B7280;font-style:italic;line-height:1.6">${r.tip}</p>
     </div>`:''}
-
-    <button onclick="phase='idle';init()">🎙️ 다시 분석하기</button>
+    <button class="btn" onclick="phase='idle';init()">🎙️ 다시 분석하기</button>
   `);
 }
 
